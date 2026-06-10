@@ -5,7 +5,7 @@ import { sendNewsSummaryEmail, sendWelcomeEmail } from "../nodemailer";
 import { getAllUsersForNewsEmail } from "../actions/user.actions";
 import { getWatchlistSymbolsByEmail } from "../actions/watchlist.actions";
 import { getNews } from "../actions/finnhub.actions";
-import { formatDateToday } from "../utils";
+import { getFormattedTodayDate } from "@/lib/utils";
 
 
 const openai = new OpenAI({
@@ -108,7 +108,7 @@ export const sendDailyNewsSummary = inngest.createFunction(
         userNewsSummaries.map(async ({ user, newsContent }) => {
           if (!newsContent) return false;
 
-          return await sendNewsSummaryEmail({ email: user.email, date: formatDateToday, newsContent });
+          return await sendNewsSummaryEmail({ email: user.email, date: getFormattedTodayDate(), newsContent });
 
         })
       );
