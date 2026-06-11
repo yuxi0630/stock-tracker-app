@@ -1,3 +1,4 @@
+// d:\F\stocks_app\stocks_app\hooks\useTradingViewWidget.tsx
 'use client';
 import { useEffect, useRef } from 'react'
 
@@ -7,12 +8,24 @@ const useTradingViewWidget = (scriptUrl: string, config: Record<string, unknown>
   useEffect(() => {
     if (!containerRef.current) return;
     if (containerRef.current.dataset.loaded) return;
-    containerRef.current.innerHTML = `<div class="tradingview-widget-container__widget" style="width:100%;height:${height}px;"></div>`;
+
+    // Create widget container div
+    const widgetDiv = document.createElement('div');
+    widgetDiv.className = 'tradingview-widget-container__widget';
+    widgetDiv.style.width = '100%';
+    widgetDiv.style.height = `${height}px`;
+    containerRef.current.innerHTML = '';
+    containerRef.current.appendChild(widgetDiv);
 
     const script = document.createElement("script");
     script.src = scriptUrl;
     script.async = true;
     script.innerHTML = JSON.stringify(config);
+
+    // Handle script errors gracefully
+    script.onerror = (error) => {
+      console.warn('TradingView script load error:', error);
+    };
 
     containerRef.current.appendChild(script);
     containerRef.current.dataset.loaded = "true";

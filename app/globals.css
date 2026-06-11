@@ -343,10 +343,10 @@
   }
 
   .watchlist-remove {
-    @apply bg-red-500 text-gray-900;
+    @apply bg-red-600 text-gray-900;
 
     &:hover {
-      @apply bg-red-500;
+      @apply bg-red-600;
     }
   }
 
