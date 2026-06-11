@@ -25,7 +25,7 @@ function Command({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-foreground",
+        "flex size-full flex-col overflow-hidden rounded-xl! bg-gray-900",
         className
       )}
       {...props}
@@ -54,12 +54,15 @@ function CommandDialog({
       </DialogHeader>
       <DialogContent
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+          "top-[20%] translate-y-0 overflow-hidden rounded-xl! p-0",
+          "border border-gray-700",
           className
         )}
         showCloseButton={showCloseButton}
       >
-        {children}
+        <Command>
+          {children}
+        </Command>
       </DialogContent>
     </Dialog>
   )
@@ -70,12 +73,12 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!">
+    <div data-slot="command-input-wrapper" className="px-4 pt-4 pb-2">
+      <InputGroup className="h-10! rounded-lg! border border-gray-700 bg-gray-800 shadow-none! [&_svg]:size-4 [&_svg]:text-muted-foreground">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+            "w-full text-sm bg-transparent outline-hidden disabled:cursor-not-allowed disabled:opacity-50 placeholder:text-gray-500",
             className
           )}
           {...props}
@@ -96,7 +99,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
+        "no-scrollbar max-h-96 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none px-2 pb-2",
         className
       )}
       {...props}
